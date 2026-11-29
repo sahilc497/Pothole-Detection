@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Civic Sentinel | Pothole Detector</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Public+Sans:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "inverse-primary": "#a1c9ff",
+        "surface-bright": "#f8f9fa",
+        "surface-container-highest": "#e1e3e4",
+        "surface-tint": "#1261a3",
+        "surface": "#f8f9fa",
+        "on-primary": "#ffffff",
+        "surface-variant": "#e1e3e4",
+        "inverse-on-surface": "#f0f1f2",
+        "on-secondary-container": "#4e657c",
+        "secondary-fixed": "#cee5ff",
+        "secondary": "#4a6178",
+        "secondary-fixed-dim": "#b1c9e4",
+        "on-error": "#ffffff",
+        "on-secondary-fixed-variant": "#32495f",
+        "error": "#ba1a1a",
+        "outline": "#727781",
+        "primary-fixed-dim": "#a1c9ff",
+        "on-error-container": "#93000a",
+        "primary": "#004275",
+        "primary-container": "#005a9c",
+        "on-tertiary": "#ffffff",
+        "on-tertiary-fixed": "#281900",
+        "on-secondary": "#ffffff",
+        "surface-dim": "#d9dadb",
+        "on-primary-fixed-variant": "#00487f",
+        "surface-container-low": "#f3f4f5",
+        "tertiary-container": "#765100",
+        "tertiary-fixed": "#ffdeac",
+        "on-background": "#191c1d",
+        "on-surface-variant": "#414750",
+        "secondary-container": "#cae2fe",
+        "error-container": "#ffdad6",
+        "on-tertiary-fixed-variant": "#604100",
+        "primary-fixed": "#d2e4ff",
+        "on-secondary-fixed": "#021d31",
+        "tertiary-fixed-dim": "#ffba38",
+        "on-primary-fixed": "#001c37",
+        "outline-variant": "#c1c7d2",
+        "tertiary": "#583b00",
+        "surface-container-high": "#e7e8e9",
+        "background": "#f8f9fa",
+        "on-primary-container": "#afd1ff",
+        "inverse-surface": "#2e3132",
+        "on-tertiary-container": "#ffc563",
+        "surface-container": "#edeeef",
+        "surface-container-lowest": "#ffffff",
+        "on-surface": "#191c1d"
+      },
+      fontFamily: {
+        "headline": ["Manrope"],
+        "body": ["Public Sans"],
+        "label": ["Inter"]
+      },
+      borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+    },
+  },
+}
+</script>
+<style>
+body {
+  font-family: 'Public Sans', sans-serif;
+}
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.glass-panel {
+  background: rgba(248, 249, 250, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.gradient-text {
+  background: linear-gradient(135deg, #004275 0%, #005a9c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.smooth-transition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+</style>
+
+</head>
+
+<body class="bg-surface text-on-surface antialiased">
+
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 right-0 z-40 bg-surface backdrop-blur-md shadow-sm border-b border-outline-variant">
+  <div class="flex items-center justify-between px-8 h-16 font-headline font-bold text-lg tracking-tight">
+    <div class="flex items-center gap-1">
+      <span class="material-symbols-outlined text-2xl text-primary">warning_amber</span>
+      <h1 class="text-primary font-headline font-extrabold text-xl tracking-tighter">Civic Sentinel</h1>
+      <p class="text-[10px] text-on-surface-variant font-label tracking-widest uppercase ml-2">Pothole Detector</p>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="relative hidden sm:block">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant material-symbols-outlined text-lg">info</span>
+        <input class="bg-surface-container-high border-none rounded-full pl-10 pr-4 py-2 text-xs w-48 focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest smooth-transition" placeholder="Quick help" type="text" readonly value="Upload image to detect potholes"/>
+      </div>
+      <button class="text-primary scale-95 active:scale-90 smooth-transition">
+        <span class="material-symbols-outlined text-xl">help</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Main Container -->
+<main class="pt-16 min-h-screen bg-surface flex items-center justify-center px-4 py-8">
+  <div class="w-full max-w-2xl">
+    
+    <!-- Card Container -->
+    <div class="bg-surface-container-lowest rounded-xl shadow-lg ring-1 ring-outline-variant overflow-hidden">
+      
+      <!-- Header Section -->
+      <div class="bg-gradient-to-r from-primary to-primary-container px-8 py-12 text-center">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-on-primary/10 mb-4">
+          <span class="material-symbols-outlined text-4xl text-on-primary" style="font-variation-settings: 'FILL' 1;">image_search</span>
+        </div>
+        <h2 class="font-headline font-extrabold text-2xl text-on-primary mb-2">Pothole Analysis</h2>
+        <p class="text-on-primary/80 text-sm font-body">Upload a road image to detect and analyze potholes</p>
+      </div>
+
+      <!-- Content Section -->
+      <div class="px-8 py-8 space-y-6">
+        
+        <!-- Upload Area -->
+        <div class="upload-area" id="uploadArea">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 mb-3">
+            <span class="material-symbols-outlined text-xl text-primary">cloud_upload</span>
+          </div>
+          <p class="font-label font-semibold text-on-surface mb-1"><span class="text-primary font-bold">Click to upload</span> or drag and drop</p>
+          <p class="text-xs text-on-surface-variant font-label">PNG, JPG, or GIF (max 10MB)</p>
+        </div>
+
+        <input type="file" id="imageInput" accept="image/*" class="hidden">
+
+        <!-- Preview Area -->
+        <div class="preview-container" id="previewContainer" style="display: none;">
+          <div class="relative rounded-xl overflow-hidden bg-surface-container-high">
+            <img id="preview" alt="Preview" class="w-full h-auto max-h-96 object-cover">
+          </div>
+          <p class="text-xs text-on-surface-variant font-label text-center mt-3">Selected image</p>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loader" id="loader" style="display: none;">
+          <div class="flex flex-col items-center gap-3">
+            <div class="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
+            <p class="font-label text-on-surface-variant text-sm">Analyzing image...</p>
+          </div>
+        </div>
+
+        <!-- Result Display -->
+        <div class="result" id="result" style="display: none;"></div>
+
+        <!-- Action Buttons -->
+        <div class="flex gap-3 pt-2">
+          <button class="detect-btn flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary text-on-primary font-label font-bold text-sm uppercase tracking-wide smooth-transition hover:shadow-lg hover:shadow-primary/30 active:scale-95" id="detectBtn" onclick="predict()" disabled>
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">detection</span>
+            Detect Pothole
+          </button>
+          <button class="clear-btn flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-surface-container-high text-on-surface font-label font-bold text-sm uppercase tracking-wide smooth-transition hover:bg-surface-container-highest active:scale-95" id="clearBtn" onclick="clearAll()">
+            <span class="material-symbols-outlined">refresh</span>
+            Clear
+          </button>
+        </div>
+
+        <!-- Info Cards -->
+        <div class="grid grid-cols-2 gap-3 pt-4 border-t border-outline-variant">
+          <div class="flex items-center gap-2 p-3 bg-surface-container rounded-lg">
+            <span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+            <div>
+              <p class="text-[10px] text-on-surface-variant font-label uppercase tracking-wider">Supported</p>
+              <p class="text-xs font-headline font-bold text-on-surface">All Formats</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 p-3 bg-surface-container rounded-lg">
+            <span class="material-symbols-outlined text-primary text-xl">lightning_bolt</span>
+            <div>
+              <p class="text-[10px] text-on-surface-variant font-label uppercase tracking-wider">Speed</p>
+              <p class="text-xs font-headline font-bold text-on-surface">Real-time</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center mt-8 text-on-surface-variant text-xs font-label">
+      <p>Infrastructure Analysis System • <span id="version">v1.0</span></p>
+    </div>
+
+  </div>
+</main>
+
+<script>
+
+const uploadArea = document.getElementById("uploadArea");
+const imageInput = document.getElementById("imageInput");
+const previewContainer = document.getElementById("previewContainer");
+const preview = document.getElementById("preview");
+const result = document.getElementById("result");
+const loader = document.getElementById("loader");
+const detectBtn = document.getElementById("detectBtn");
+
+// Click to upload
+uploadArea.addEventListener("click", () => imageInput.click());
+
+// File input change
+imageInput.addEventListener("change", handleFileSelect);
+
+// Drag and drop
+uploadArea.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    uploadArea.style.borderColor = "#005a9c";
+    uploadArea.style.backgroundColor = "rgba(0, 66, 117, 0.05)";
+});
+
+uploadArea.addEventListener("dragleave", () => {
+    uploadArea.style.borderColor = "";
+    uploadArea.style.backgroundColor = "";
+});
+
+uploadArea.addEventListener("drop", (e) => {
+    e.preventDefault();
+    uploadArea.style.borderColor = "";
+    uploadArea.style.backgroundColor = "";
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+        imageInput.files = files;
+        handleFileSelect();
+    }
+});
+
+// Setup upload area styling
+uploadArea.style.border = "2px dashed #004275";
+uploadArea.style.borderRadius = "0.75rem";
+uploadArea.style.padding = "3rem 2rem";
+uploadArea.style.textAlign = "center";
+uploadArea.style.cursor = "pointer";
+uploadArea.style.transition = "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)";
+uploadArea.style.backgroundColor = "#f3f4f5";
+
+function handleFileSelect() {
+    const file = imageInput.files[0];
+    if (!file) return;
+
+    // Validate file type
+    if (!file.type.startsWith("image/")) {
+        showError("Please select a valid image file");
+        imageInput.value = "";
+        return;
+    }
+
+    // Validate file size (10MB)
+    if (file.size > 10 * 1024 * 1024) {
+        showError("File size must be less than 10MB");
+        imageInput.value = "";
+        return;
+    }
+
+    previewImage(file);
+}
+
+function previewImage(file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        preview.src = e.target.result;
+        previewContainer.style.display = "block";
+        result.style.display = "none";
+        detectBtn.disabled = false;
+        uploadArea.style.backgroundColor = "#f3f4f5";
+    };
+    reader.readAsDataURL(file);
+}
+
+async function predict() {
+    const file = imageInput.files[0];
+
+    if (!file) {
+        showError("Please select an image");
+        return;
+    }
+
+    loader.style.display = "block";
+    result.style.display = "none";
+    detectBtn.disabled = true;
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+        const response = await fetch("http://127.0.0.1:8000/predict", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (data.error) {
+            showError(data.error);
+        } else {
+            showSuccess(data.prediction, data.confidence);
+        }
+
+    } catch (err) {
+        const message = err.message === "Failed to fetch" 
+            ? "Unable to connect to the API server. Make sure it is running on http://127.0.0.1:8000" 
+            : "Failed to process image";
+        showError(message);
+    } finally {
+        loader.style.display = "none";
+        detectBtn.disabled = false;
+    }
+}
+
+function showSuccess(prediction, confidence) {
+    const confidencePercent = (confidence * 100).toFixed(1);
+    const confidenceDecimal = confidence.toFixed(3);
+    
+    const statusColor = prediction.includes("Pothole") ? "#ba1a1a" : "#4caf50";
+    const statusBg = prediction.includes("Pothole") ? "#ffdad6" : "#e8f5e9";
+    const statusBorder = prediction.includes("Pothole") ? "#ba1a1a" : "#4caf50";
+    
+    result.innerHTML = `
+        <div style="border-left: 4px solid ${statusBorder}; background-color: ${statusBg}; padding: 1.5rem; border-radius: 0.75rem;">
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; font-size: 1rem; font-weight: 700;">
+                <span class="material-symbols-outlined" style="color: ${statusColor};">${prediction.includes("Pothole") ? "warning" : "verified"}</span>
+                <span style="color: ${statusColor};">Detection Result</span>
+            </div>
+            <div style="display: grid; gap: 0.75rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: rgba(255,255,255,0.6); border-radius: 0.5rem;">
+                    <span style="color: #414750; font-weight: 500; font-size: 0.875rem;">Status</span>
+                    <span style="color: ${statusColor}; font-weight: 700; font-size: 1rem;">${prediction}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: rgba(255,255,255,0.6); border-radius: 0.5rem;">
+                    <span style="color: #414750; font-weight: 500; font-size: 0.875rem;">Confidence</span>
+                    <span style="color: #004275; font-weight: 700; font-size: 1rem;">${confidencePercent}%</span>
+                </div>
+                <div style="width: 100%; height: 0.5rem; background: #e1e3e4; border-radius: 0.25rem; overflow: hidden; margin-top: 0.5rem;">
+                    <div style="height: 100%; background: linear-gradient(90deg, #004275 0%, #005a9c 100%); width: ${Math.min(100, confidencePercent)}%; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);"></div>
+                </div>
+                <div style="font-size: 0.75rem; color: #727781; margin-top: 0.5rem;">Raw confidence: ${confidenceDecimal}</div>
+            </div>
+        </div>
+    `;
+    result.style.display = "block";
+}
+
+function showError(message) {
+    result.innerHTML = `
+        <div style="border-left: 4px solid #ba1a1a; background-color: #ffdad6; padding: 1.5rem; border-radius: 0.75rem;">
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; font-size: 1rem; font-weight: 700; color: #ba1a1a;">
+                <span class="material-symbols-outlined">error</span>
+                <span>Error</span>
+            </div>
+            <div style="font-size: 0.875rem; color: #93000a; line-height: 1.5;">${message}</div>
+        </div>
+    `;
+    result.style.display = "block";
+}
+
+function clearAll() {
+    imageInput.value = "";
+    preview.src = "";
+    previewContainer.style.display = "none";
+    result.style.display = "none";
+    loader.style.display = "none";
+    detectBtn.disabled = true;
+    uploadArea.style.backgroundColor = "";
+}
+
+// Initialize
+detectBtn.disabled = true;
+
+</script>
+
+</body>
+</html>

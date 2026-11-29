@@ -1,0 +1,36 @@
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Trained models & weights
+model/
+pothole_saved_model/
+*.h5
+*.hdf5
+*.keras
+*.pb
+*.onnx
+*.pt
+*.pth
+*.tflite
+*.weights
+
+# Environment & IDE files
+.env
+.vscode/
+.idea/
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
